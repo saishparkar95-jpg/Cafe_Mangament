@@ -1,0 +1,15 @@
+{% extends 'cafe/base.html' %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="management-card form-card">
+        <h1>Delete Item</h1>
+        <p>Are you sure you want to delete <strong>{{ object.name }}</strong>?</p>
+        <form method="POST" class="styled-form">
+            {% csrf_token %}
+            <button type="submit" class="primary-button danger-button">Yes, Delete</button>
+            <a class="back-link" href="{% url 'item_list' %}">Cancel</a>
+        </form>
+    </section>
+</main>
+{% endblock %}
